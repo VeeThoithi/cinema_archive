@@ -1,0 +1,619 @@
+/* ── Layout ── */
+.app {
+  min-height: 100vh;
+  background: #080808;
+  color: #e8e0d0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Noise overlay */
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── Header ── */
+.header {
+  border-bottom: 1px solid #1a1a1a;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 8, 8, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.logo-main {
+  font-size: 22px;
+  letter-spacing: 8px;
+  font-weight: 400;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.logo-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #555;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: color 0.2s;
+  position: relative;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn:hover { color: #e8e0d0; }
+
+.nav-btn.nav-active { color: #e8e0d0; }
+
+.nav-btn.nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 1px;
+  background: #e8e0d0;
+}
+
+.watchlist-count {
+  background: #e8a0bf;
+  color: #080808;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  transition: background 0.8s ease;
+}
+
+.hero-diagonal {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: rgba(0, 0, 0, 0.4);
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.hero-year {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 200px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  line-height: 1;
+  user-select: none;
+  font-family: 'Georgia', serif;
+}
+
+.hero-content {
+  position: relative;
+  padding: 48px;
+  max-width: 600px;
+  z-index: 2;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #000;
+  font-size: 10px;
+  letter-spacing: 3px;
+  padding: 4px 12px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  margin: 0 0 8px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-meta span {
+  font-size: 12px;
+  color: #888;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.hero-genres {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.genre-badge {
+  font-size: 10px;
+  padding: 3px 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  border: 1px solid;
+}
+
+.hero-desc {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 28px;
+  max-width: 500px;
+}
+
+/* ── Hero Actions ── */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.watchlist-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  font-size: 11px;
+  padding: 7px 16px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+  transition: all 0.2s;
+}
+
+.watchlist-btn:hover {
+  border-color: #888;
+  color: #e8e0d0;
+}
+
+.watchlist-btn.in-list {
+  border-color: currentColor;
+}
+
+/* ── Heart Button on Card ── */
+.heart-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+  padding: 0;
+  line-height: 1;
+}
+
+.heart-btn:hover {
+  transform: scale(1.3);
+}
+
+.heart-btn.hearted {
+  animation: heartPop 0.3s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* ── Rank Badge ── */
+.rank-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+/* ── View Bar ── */
+.view-bar {
+  padding: 20px 48px;
+  border-bottom: 1px solid #111;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.view-info {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.view-title {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #e8e0d0;
+  font-family: 'Courier New', monospace;
+}
+
+.view-sub {
+  font-size: 11px;
+  color: #444;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Filter Bar ── */
+.filter-bar {
+  padding: 24px 48px;
+  border-bottom: 1px solid #111;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.filter-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #444;
+  margin-right: 8px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.filter-btn {
+  background: transparent;
+  color: #555;
+  border: 1px solid #222;
+  font-size: 10px;
+  padding: 6px 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #444;
+  color: #999;
+}
+
+.filter-btn.active {
+  background: #e8e0d0;
+  color: #080808;
+  border-color: #e8e0d0;
+}
+
+/* ── Movie Grid ── */
+.movie-grid {
+  padding: 40px 48px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  cursor: pointer;
+  border: 1px solid #161616;
+  background: #080808;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.movie-card:hover {
+  background: #0f0f0f;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.movie-card.active {
+  background: #0c0c0c;
+}
+
+.card-accent {
+  height: 2px;
+  opacity: 0.2;
+  transition: opacity 0.25s;
+}
+
+.movie-card:hover .card-accent,
+.movie-card.active .card-accent {
+  opacity: 1;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.card-tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+}
+
+.card-year {
+  font-size: 10px;
+  color: #444;
+  font-family: 'Courier New', monospace;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0 0 6px;
+  color: #ccc;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+
+.movie-card.active .card-title,
+.movie-card:hover .card-title {
+  color: #fff;
+}
+
+.card-director {
+  font-size: 11px;
+  color: #555;
+  margin: 0 0 16px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #111;
+  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-duration {
+  font-size: 10px;
+  color: #444;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Star Rating ── */
+.stars {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.star {
+  font-size: 12px;
+}
+
+.star.filled {
+  color: #ffd700;
+}
+
+.star.empty {
+  color: #333;
+}
+
+.rating-num {
+  color: #888;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 48px;
+  text-align: center;
+  gap: 16px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  color: #2a2a2a;
+  line-height: 1;
+}
+
+.empty-title {
+  font-size: 22px;
+  color: #444;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.empty-sub {
+  font-size: 13px;
+  color: #333;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
+.empty-sub strong {
+  color: #555;
+}
+
+.empty-cta {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.empty-cta:hover {
+  border-color: #e8e0d0;
+  color: #e8e0d0;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  color: #333;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* ── Card animation ── */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.movie-card {
+  animation: cardIn 0.35s ease both;
+}
+
+/* ── Footer ── */
+.footer {
+  border-top: 1px solid #111;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer span {
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+}
+
+.footer .copy {
+  color: #333;
+}
+
+.footer .count {
+  color: #222;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 24px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .hero-content {
+    padding: 32px 24px;
+  }
+
+  .hero-year {
+    font-size: 120px;
+  }
+
+  .filter-bar {
+    padding: 16px 24px;
+  }
+
+  .movie-grid {
+    padding: 24px 24px 40px;
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding: 16px 24px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
